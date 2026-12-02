@@ -401,6 +401,9 @@
               </div>
 
               <table class="obs-table">
+                <caption class="visually-hidden">
+                  Request volume, error rate and p95 latency by route over the last 24 hours.
+                </caption>
                 <thead>
                   <tr>
                     <th scope="col">Route</th>
@@ -412,28 +415,28 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <td>/v2/ping</td>
+                    <th scope="row">/v2/ping</th>
                     <td>1.84M</td>
                     <td class="obs-zero">0</td>
                     <td>0.4ms</td>
                     <td>0.000%</td>
                   </tr>
                   <tr>
-                    <td>/v2/execute</td>
+                    <th scope="row">/v2/execute</th>
                     <td>921k</td>
                     <td>3</td>
                     <td>3.1ms</td>
                     <td class="obs-error">0.002%</td>
                   </tr>
                   <tr>
-                    <td>/v2/stream</td>
+                    <th scope="row">/v2/stream</th>
                     <td>488k</td>
                     <td class="obs-zero">0</td>
                     <td>6.8ms</td>
                     <td>0.001%</td>
                   </tr>
                   <tr>
-                    <td>/v2/events</td>
+                    <th scope="row">/v2/events</th>
                     <td>212k</td>
                     <td class="obs-zero">0</td>
                     <td>1.2ms</td>

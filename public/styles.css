@@ -950,25 +950,7 @@ svg {
   table-layout: auto;
 }
 
-.obs-table th {
-  padding: 7px 0 7px 8px;
-  border-top: 1px solid var(--border-soft);
-  border-bottom: 1px solid var(--border-soft);
-  font-size: 8px;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  color: var(--faint);
-  text-align: right;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.obs-table th:first-child,
-.obs-table td:first-child {
-  padding-left: 0;
-  text-align: left;
-}
-
+.obs-table th,
 .obs-table td {
   padding: 7px 0 7px 8px;
   border-bottom: 1px solid var(--border-soft);
@@ -977,10 +959,31 @@ svg {
   white-space: nowrap;
 }
 
-.obs-table td:first-child {
-  color: var(--text);
+.obs-table thead th {
+  border-top: 1px solid var(--border-soft);
+  font-size: 8px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  color: var(--faint);
+  text-transform: uppercase;
 }
 
+.obs-table th:first-child,
+.obs-table td:first-child {
+  padding-left: 0;
+}
+
+.obs-table thead th:first-child {
+  text-align: left;
+}
+
+.obs-table tbody th {
+  font-weight: 400;
+  color: var(--text);
+  text-align: left;
+}
+
+.obs-table tbody tr:last-child th,
 .obs-table tbody tr:last-child td {
   border-bottom: 0;
 }
@@ -1260,7 +1263,7 @@ svg {
     padding: 0 8px;
   }
 
-  .obs-table th {
+  .obs-table thead th {
     padding-left: 6px;
     font-size: 7.5px;
   }

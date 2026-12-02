@@ -1,61 +1,61 @@
-const tabButtons = Array.from(document.querySelectorAll(".code-tab"));
+const tabList = document.querySelector('[role="tablist"]');
+const tabs = tabList ? Array.from(tabList.querySelectorAll('[role="tab"]')) : [];
 const codeFilename = document.querySelector(".code-filename");
-const tabList = document.querySelector(".code-tabs");
 
-const codeFilenames = {
-  "panel-js": "edge.config.ts",
-  "panel-rust": "edge.rs",
-  "panel-cpp": "edge.cpp",
-};
+function selectTab(tab, moveFocus = false) {
+  tabs.forEach((candidate) => {
+    const isSelected = candidate === tab;
+    const panel = document.getElementById(candidate.getAttribute("aria-controls"));
 
-function selectTab(selectedButton, moveFocus = false) {
-  tabButtons.forEach((button) => {
-    const isSelected = button === selectedButton;
-    const panel = document.getElementById(button.getAttribute("aria-controls"));
-
-    button.setAttribute("aria-selected", String(isSelected));
-    button.tabIndex = isSelected ? 0 : -1;
+    candidate.setAttribute("aria-selected", String(isSelected));
+    candidate.tabIndex = isSelected ? 0 : -1;
 
     if (panel) {
       panel.hidden = !isSelected;
     }
   });
 
-  const filename = codeFilenames[selectedButton.getAttribute("aria-controls")];
-  if (filename && codeFilename) {
-    codeFilename.textContent = filename;
+  if (codeFilename && tab.dataset.filename) {
+    codeFilename.textContent = tab.dataset.filename;
   }
 
   if (moveFocus) {
-    selectedButton.focus();
+    tab.focus();
   }
 }
 
-tabButtons.forEach((button) => {
-  button.addEventListener("click", () => selectTab(button));
-});
-
 if (tabList) {
+  tabList.addEventListener("click", (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) selectTab(tab);
+  });
+
   tabList.addEventListener("keydown", (event) => {
-    const activeIndex = tabButtons.indexOf(document.activeElement);
-    if (activeIndex === -1) return;
+    const currentIndex = tabs.indexOf(document.activeElement);
+    if (currentIndex === -1) return;
 
-    let nextIndex = activeIndex;
+    const lastIndex = tabs.length - 1;
+    let nextIndex;
 
-    if (event.key === "ArrowRight") {
-      nextIndex = (activeIndex + 1) % tabButtons.length;
-    } else if (event.key === "ArrowLeft") {
-      nextIndex = (activeIndex - 1 + tabButtons.length) % tabButtons.length;
-    } else if (event.key === "Home") {
-      nextIndex = 0;
-    } else if (event.key === "End") {
-      nextIndex = tabButtons.length - 1;
-    } else {
-      return;
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = currentIndex === lastIndex ? 0 : currentIndex + 1;
+        break;
+      case "ArrowLeft":
+        nextIndex = currentIndex === 0 ? lastIndex : currentIndex - 1;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = lastIndex;
+        break;
+      default:
+        return;
     }
 
     event.preventDefault();
-    selectTab(tabButtons[nextIndex], true);
+    selectTab(tabs[nextIndex], true);
   });
 }
 

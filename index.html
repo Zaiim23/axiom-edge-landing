@@ -263,6 +263,7 @@
                       role="tab"
                       aria-selected="true"
                       aria-controls="panel-js"
+                      data-filename="edge.config.ts"
                       tabindex="0"
                     >
                       JavaScript
@@ -274,6 +275,7 @@
                       role="tab"
                       aria-selected="false"
                       aria-controls="panel-rust"
+                      data-filename="edge.rs"
                       tabindex="-1"
                     >
                       Rust
@@ -285,6 +287,7 @@
                       role="tab"
                       aria-selected="false"
                       aria-controls="panel-cpp"
+                      data-filename="edge.cpp"
                       tabindex="-1"
                     >
                       C++
@@ -294,7 +297,13 @@
                 </div>
 
                 <div class="code-window">
-                  <div class="code-panel" id="panel-js" role="tabpanel" aria-labelledby="tab-js">
+                  <div
+                    class="code-panel"
+                    id="panel-js"
+                    role="tabpanel"
+                    aria-labelledby="tab-js"
+                    tabindex="0"
+                  >
                     <code>
                       <span class="code-line"><span class="tok-keyword">import</span> { <span class="tok-fn">defineEdge</span> } <span class="tok-keyword">from</span> <span class="tok-string">"@axiom/sdk"</span>;</span>
                       <span class="code-line">&nbsp;</span>
@@ -311,7 +320,14 @@
                     </code>
                   </div>
 
-                  <div class="code-panel" id="panel-rust" role="tabpanel" aria-labelledby="tab-rust" hidden>
+                  <div
+                    class="code-panel"
+                    id="panel-rust"
+                    role="tabpanel"
+                    aria-labelledby="tab-rust"
+                    tabindex="0"
+                    hidden
+                  >
                     <code>
                       <span class="code-line"><span class="tok-keyword">use</span> axiom_edge::prelude::*;</span>
                       <span class="code-line">&nbsp;</span>
@@ -325,7 +341,14 @@
                     </code>
                   </div>
 
-                  <div class="code-panel" id="panel-cpp" role="tabpanel" aria-labelledby="tab-cpp" hidden>
+                  <div
+                    class="code-panel"
+                    id="panel-cpp"
+                    role="tabpanel"
+                    aria-labelledby="tab-cpp"
+                    tabindex="0"
+                    hidden
+                  >
                     <code>
                       <span class="code-line"><span class="tok-keyword">#include</span> <span class="tok-string">&lt;axiom/edge.hpp&gt;</span></span>
                       <span class="code-line">&nbsp;</span>

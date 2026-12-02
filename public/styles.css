@@ -415,7 +415,10 @@ svg {
   font-weight: 600;
   line-height: 1.01;
   letter-spacing: -0.038em;
-  text-wrap: balance;
+}
+
+.hero h1 span {
+  display: block;
 }
 
 .hero-lede {
@@ -437,12 +440,12 @@ svg {
 
 .hero-stats > div {
   min-width: 0;
-  padding: 16px 20px 0 0;
+  padding: 16px 18px 0;
   border-right: 1px solid var(--border-soft);
 }
 
-.hero-stats > div + div {
-  padding-left: 20px;
+.hero-stats > div:first-child {
+  padding-left: 0;
 }
 
 .hero-stats > div:last-child {
@@ -1212,11 +1215,11 @@ svg {
   }
 
   .hero-stats > div {
-    padding: 14px 10px 0 0;
+    padding: 14px 10px 0;
   }
 
-  .hero-stats > div + div {
-    padding-left: 10px;
+  .hero-stats > div:first-child {
+    padding-left: 0;
   }
 
   .hero-stats dt {

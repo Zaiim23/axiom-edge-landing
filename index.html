@@ -105,7 +105,11 @@
               </dl>
             </div>
 
-            <div class="terminal" aria-label="Example Axiom Edge terminal session">
+            <div
+              class="terminal"
+              role="img"
+              aria-label="Terminal session: a curl request to the Axiom Edge ping endpoint returns status ok, 0.4ms latency, served from iad1 with no cold start."
+            >
               <div class="terminal-bar">
                 <span class="terminal-title">axiom-edge / production</span>
                 <span class="terminal-live">
@@ -122,7 +126,7 @@
                   <span>-H "Authorization: Bearer $AXIOM_KEY"</span>
                 </div>
                 <div class="term-spacer" aria-hidden="true"></div>
-                <pre class="term-json" aria-label="JSON response with latency metrics"><span class="json-brace">{</span>
+                <pre class="term-json"><span class="json-brace">{</span>
   <span class="json-key">"status"</span><span class="json-punct">:</span> <span class="json-string">"ok"</span><span class="json-punct">,</span>
   <span class="json-key">"latency"</span><span class="json-punct">:</span> <span class="json-accent">"0.4ms"</span><span class="json-punct">,</span>
   <span class="json-key">"region"</span><span class="json-punct">:</span> <span class="json-string">"iad1"</span><span class="json-punct">,</span>

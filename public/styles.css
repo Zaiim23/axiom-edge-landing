@@ -325,7 +325,7 @@ svg {
 }
 
 .mobile-nav {
-  padding: 4px 20px 18px;
+  padding: 4px 16px 18px;
   border-top: 1px solid var(--border);
   background: var(--bg);
 }
@@ -1204,8 +1204,18 @@ svg {
 }
 
 @media (max-width: 620px) {
+  .site-frame {
+    border-right: 0;
+    border-left: 0;
+  }
+
   .header-row {
+    height: 56px;
     padding: 0 16px;
+  }
+
+  .section-rail {
+    font-size: 9px;
   }
 
   .hero-inner {

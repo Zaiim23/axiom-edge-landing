@@ -339,6 +339,12 @@ svg {
   margin-top: 16px;
 }
 
+@media (min-width: 961px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
 .hero {
   position: relative;
   overflow: hidden;

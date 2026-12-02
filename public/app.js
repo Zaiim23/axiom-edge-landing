@@ -61,40 +61,42 @@ if (tabList) {
 
 const navToggle = document.querySelector(".nav-toggle");
 const mobileNav = document.getElementById("mobile-nav");
-const menuLabel = document.querySelector("[data-menu-label]");
 const desktopQuery = window.matchMedia("(min-width: 961px)");
 
-function setMobileNav(open, returnFocus = false) {
+function setMenu(open, { restoreFocus = false } = {}) {
   if (!navToggle || !mobileNav) return;
 
   mobileNav.hidden = !open;
   navToggle.setAttribute("aria-expanded", String(open));
+  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 
-  if (menuLabel) {
-    menuLabel.textContent = open ? "Close menu" : "Open menu";
-  }
-
-  if (!open && returnFocus) {
+  if (restoreFocus) {
     navToggle.focus();
   }
 }
 
 if (navToggle && mobileNav) {
   navToggle.addEventListener("click", () => {
-    setMobileNav(mobileNav.hidden);
+    setMenu(navToggle.getAttribute("aria-expanded") !== "true");
   });
 
-  mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => setMobileNav(false));
+  mobileNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !mobileNav.hidden) {
-      setMobileNav(false, true);
+      setMenu(false, { restoreFocus: true });
     }
   });
 
+  document.addEventListener("click", (event) => {
+    if (mobileNav.hidden) return;
+    if (mobileNav.contains(event.target) || navToggle.contains(event.target)) return;
+    setMenu(false);
+  });
+
   desktopQuery.addEventListener("change", (event) => {
-    if (event.matches) setMobileNav(false);
+    if (event.matches) setMenu(false);
   });
 }

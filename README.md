@@ -1,4 +1,4 @@
-# Axiom Edge
+# Axiom Edge 
 
 Marketing site for Axiom Edge, a fictional edge-computing platform. Static
 HTML, CSS and vanilla JavaScript with no build step, no package manager and no

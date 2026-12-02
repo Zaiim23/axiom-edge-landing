@@ -1,102 +1,157 @@
-const tabList = document.querySelector('[role="tablist"]');
-const tabs = tabList ? Array.from(tabList.querySelectorAll('[role="tab"]')) : [];
+const tabButtons = Array.from(document.querySelectorAll(".code-tab"));
 const codeFilename = document.querySelector(".code-filename");
+const tabList = document.querySelector(".code-tabs");
 
-function selectTab(tab, moveFocus = false) {
-  tabs.forEach((candidate) => {
-    const isSelected = candidate === tab;
-    const panel = document.getElementById(candidate.getAttribute("aria-controls"));
+const codeFilenames = {
+  "panel-js": "edge.config.ts",
+  "panel-rust": "edge.rs",
+  "panel-cpp": "edge.cpp",
+};
 
-    candidate.setAttribute("aria-selected", String(isSelected));
-    candidate.tabIndex = isSelected ? 0 : -1;
+function selectTab(selectedButton, moveFocus = false) {
+  tabButtons.forEach((button) => {
+    const isSelected = button === selectedButton;
+    const panel = document.getElementById(button.getAttribute("aria-controls"));
+
+    button.setAttribute("aria-selected", String(isSelected));
+    button.tabIndex = isSelected ? 0 : -1;
 
     if (panel) {
       panel.hidden = !isSelected;
     }
   });
 
-  if (codeFilename && tab.dataset.filename) {
-    codeFilename.textContent = tab.dataset.filename;
+  const filename = codeFilenames[selectedButton.getAttribute("aria-controls")];
+  if (filename && codeFilename) {
+    codeFilename.textContent = filename;
   }
 
   if (moveFocus) {
-    tab.focus();
+    selectedButton.focus();
   }
 }
 
+tabButtons.forEach((button) => {
+  button.addEventListener("click", () => selectTab(button));
+});
+
 if (tabList) {
-  tabList.addEventListener("click", (event) => {
-    const tab = event.target.closest('[role="tab"]');
-    if (tab) selectTab(tab);
-  });
-
   tabList.addEventListener("keydown", (event) => {
-    const currentIndex = tabs.indexOf(document.activeElement);
-    if (currentIndex === -1) return;
+    const activeIndex = tabButtons.indexOf(document.activeElement);
+    if (activeIndex === -1) return;
 
-    const lastIndex = tabs.length - 1;
-    let nextIndex;
+    let nextIndex = activeIndex;
 
-    switch (event.key) {
-      case "ArrowRight":
-        nextIndex = currentIndex === lastIndex ? 0 : currentIndex + 1;
-        break;
-      case "ArrowLeft":
-        nextIndex = currentIndex === 0 ? lastIndex : currentIndex - 1;
-        break;
-      case "Home":
-        nextIndex = 0;
-        break;
-      case "End":
-        nextIndex = lastIndex;
-        break;
-      default:
-        return;
+    if (event.key === "ArrowRight") {
+      nextIndex = (activeIndex + 1) % tabButtons.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex = (activeIndex - 1 + tabButtons.length) % tabButtons.length;
+    } else if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = tabButtons.length - 1;
+    } else {
+      return;
     }
 
     event.preventDefault();
-    selectTab(tabs[nextIndex], true);
+    selectTab(tabButtons[nextIndex], true);
   });
 }
 
 const navToggle = document.querySelector(".nav-toggle");
 const mobileNav = document.getElementById("mobile-nav");
+const menuLabel = document.querySelector("[data-menu-label]");
 const desktopQuery = window.matchMedia("(min-width: 961px)");
 
-function setMenu(open, { restoreFocus = false } = {}) {
+function setMobileNav(open, returnFocus = false) {
   if (!navToggle || !mobileNav) return;
 
   mobileNav.hidden = !open;
   navToggle.setAttribute("aria-expanded", String(open));
-  navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
 
-  if (restoreFocus) {
+  if (menuLabel) {
+    menuLabel.textContent = open ? "Close menu" : "Open menu";
+  }
+
+  if (!open && returnFocus) {
     navToggle.focus();
   }
 }
 
 if (navToggle && mobileNav) {
   navToggle.addEventListener("click", () => {
-    setMenu(navToggle.getAttribute("aria-expanded") !== "true");
+    setMobileNav(mobileNav.hidden);
   });
 
-  mobileNav.addEventListener("click", (event) => {
-    if (event.target.closest("a")) setMenu(false);
+  mobileNav.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => setMobileNav(false));
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !mobileNav.hidden) {
-      setMenu(false, { restoreFocus: true });
+      setMobileNav(false, true);
     }
   });
 
-  document.addEventListener("click", (event) => {
-    if (mobileNav.hidden) return;
-    if (mobileNav.contains(event.target) || navToggle.contains(event.target)) return;
-    setMenu(false);
+  desktopQuery.addEventListener("change", (event) => {
+    if (event.matches) setMobileNav(false);
+  });
+}
+
+const deployDialog = document.querySelector("[data-deploy-dialog]");
+const deployOpeners = document.querySelectorAll("[data-deploy-open]");
+const deployClosers = document.querySelectorAll("[data-deploy-close]");
+
+function openDeployDialog() {
+  if (!deployDialog || deployDialog.open) return;
+  deployDialog.showModal();
+}
+
+deployOpeners.forEach((opener) => {
+  opener.addEventListener("click", () => {
+    setMobileNav(false);
+    openDeployDialog();
+  });
+});
+
+deployClosers.forEach((closer) => {
+  closer.addEventListener("click", () => {
+    if (deployDialog) deployDialog.close();
+  });
+});
+
+if (deployDialog) {
+  deployDialog.addEventListener("click", (event) => {
+    if (event.target === deployDialog) deployDialog.close();
   });
 
-  desktopQuery.addEventListener("change", (event) => {
-    if (event.matches) setMenu(false);
+  deployDialog.addEventListener("close", () => {
+    if (window.location.hash === "#deploy") {
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  });
+
+  if (window.location.hash === "#deploy") {
+    openDeployDialog();
+  }
+
+  window.addEventListener("hashchange", () => {
+    if (window.location.hash === "#deploy") openDeployDialog();
+  });
+}
+
+const authForm = document.querySelector("[data-auth-form]");
+const authStatus = document.querySelector("[data-auth-status]");
+
+if (authForm && authStatus) {
+  authForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!authForm.reportValidity()) return;
+
+    authStatus.hidden = false;
+    authStatus.textContent =
+      "Authentication simulated for demo purposes. No session was created.";
   });
 }

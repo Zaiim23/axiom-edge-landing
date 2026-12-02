@@ -1,24 +1,39 @@
-# Axiom Edge 
+# Axiom Edge
 
-Marketing site for Axiom Edge, a fictional edge-computing platform. Static
-HTML, CSS and vanilla JavaScript with no build step, no package manager and no
-dependencies.
+A dependency-free marketing site for a fictional edge computing runtime. Eight static pages
+share one design system: a black canvas, 1px borders, Inter for prose and JetBrains Mono for
+labels, metrics and code.
+
+## Pages
+
+- `index.html`: product overview, capabilities, live status table and the deploy dialog.
+- `docs.html`: install steps, runtime limits, webhook request and response samples, CLI reference.
+- `pricing.html`: Hobby, Pro and Enterprise tiers.
+- `changelog.html`: release timeline with technical notes.
+- `login.html`: minimal sign-in form with simulated success.
+- `about.html`: company, customers, careers and contact.
+- `legal.html`: privacy, terms, DPA, subprocessors and acceptable use.
+- `status.html`: regional availability and incident history.
 
 ## Run it
 
-Open `index.html` straight from the filesystem, or serve the folder:
+Open `index.html` directly in a browser. Every asset path is relative, so `file://` works.
+
+Or serve the folder:
 
 ```sh
 python -m http.server 8080
 ```
 
+There is no build step, package manager, framework or external runtime dependency.
+
 ## Structure
 
-- `index.html` - the whole page: header, hero, platform cards and footer
-- `public/styles.css` - design tokens, layout and responsive rules
-- `public/app.js` - code tab switcher and mobile navigation
-- `public/favicon.svg` - the favicon
+- `public/styles.css`: design tokens, layout, components and responsive breakpoints.
+- `public/app.js`: code tabs, mobile menu, deploy dialog and login simulation.
+- `public/favicon.svg`: the black square mark with the accent bracket.
 
-Inter and JetBrains Mono are loaded from Google Fonts. If that request fails the
-page falls back to the system UI and monospace stacks, so rendering and behaviour
-never depend on the network.
+## Notes
+
+All product names, metrics and customers are fictional. The deploy dialog and the sign-in form
+are front-end demonstrations; no request is sent and no session is created.

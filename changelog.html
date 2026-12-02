@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <title>Changelog: Axiom Edge</title>
+    <meta
+      name="description"
+      content="Axiom Edge release notes: runtime versions, regional rollouts, latency improvements and fixes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="public/styles.css" />
+    <script src="public/app.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="site-frame">
+      <header class="site-header">
+        <div class="header-row">
+          <a class="brand" href="index.html" aria-label="Axiom Edge home">
+            <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+              <path d="M1 17V1h16" fill="none" stroke="#0070f3" stroke-width="1.5" />
+              <path d="M4.5 13.5 9 4.5l4.5 9" fill="none" stroke="#ededed" stroke-width="1.5" />
+            </svg>
+            <span>Axiom Edge</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <a href="index.html#platform">Product</a>
+            <a href="docs.html">Docs</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="changelog.html" aria-current="page">Changelog</a>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              class="github-badge"
+              href="https://github.com/Zaiim23/axiom-edge-landing"
+              aria-label="Axiom Edge on GitHub, 12.4 thousand stars"
+            >
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M8 .9a7.1 7.1 0 0 0-2.25 13.84c.36.07.49-.15.49-.34v-1.34c-2 .43-2.42-.85-2.42-.85-.33-.83-.8-1.05-.8-1.05-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.1 1.7.78 2.11.6.07-.47.25-.78.46-.96-1.6-.18-3.28-.8-3.28-3.56 0-.79.28-1.43.74-1.94-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74a6.9 6.9 0 0 1 3.58 0c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.51.74 1.15.74 1.94 0 2.77-1.69 3.37-3.3 3.55.26.23.49.66.49 1.34v1.98c0 .19.13.42.5.34A7.1 7.1 0 0 0 8 .9z"
+                />
+              </svg>
+              <span class="github-count">12.4k</span>
+            </a>
+            <a class="login-link" href="login.html">Log in</a>
+            <a class="button button-primary" href="index.html#deploy">Deploy</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+              <span class="nav-toggle-lines" aria-hidden="true"></span>
+              <span class="visually-hidden" data-menu-label>Open menu</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+          <div class="mobile-links">
+            <a href="index.html#platform">Product</a>
+            <a href="docs.html">Docs</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="changelog.html">Changelog</a>
+            <a href="login.html">Log in</a>
+          </div>
+          <a class="button button-primary mobile-deploy" href="index.html#deploy">Deploy to the edge</a>
+        </nav>
+      </header>
+
+      <main id="main" class="page-main">
+        <div class="page-head">
+          <p class="page-eyebrow">
+            <span class="eyebrow-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              CHANGELOG / RELEASES
+            </span>
+            <span class="eyebrow-note">// SHIPPED WEEKLY</span>
+          </p>
+          <h1>Every change, in the open.</h1>
+          <p class="page-lede">
+            Runtime versions, regional rollouts and fixes. Breaking changes ship behind a new major
+            version and never land inside a patch release.
+          </p>
+        </div>
+
+        <div class="changelog-wrap">
+          <div class="timeline">
+            <article class="release">
+              <div class="release-meta">
+                <span class="release-version">v2.4.0</span>
+                <span class="release-date">2026-11-28</span>
+                <span class="release-label">LATEST</span>
+              </div>
+              <div class="release-body">
+                <h2>Lower tail latency and a new region</h2>
+                <ul class="release-notes">
+                  <li>Improved P99 latency in FRA1 by 12ms after tuning the isolate cache.</li>
+                  <li>Added SIN2 as a deploy target. Projects can opt in with <code>axiom regions add sin2</code>.</li>
+                  <li>Bumped the Rust runtime to 1.84 with smaller release binaries.</li>
+                  <li>Request IDs are now lowercase hexadecimal in the log stream.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="release">
+              <div class="release-meta">
+                <span class="release-version">v2.3.1</span>
+                <span class="release-date">2026-11-14</span>
+              </div>
+              <div class="release-body">
+                <h2>Cold starts and redirect headers</h2>
+                <ul class="release-notes">
+                  <li>Fixed a cold start regression for Rust binaries larger than 4.2 MB.</li>
+                  <li>Corrected the <code>x-axiom-region</code> header on 307 redirects.</li>
+                  <li>Documented retry behavior for webhook deliveries in the API reference.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="release">
+              <div class="release-meta">
+                <span class="release-version">v2.3.0</span>
+                <span class="release-date">2026-10-30</span>
+              </div>
+              <div class="release-body">
+                <h2>Streaming and watch mode</h2>
+                <ul class="release-notes">
+                  <li>WebSocket streaming is now available on <code>/v2/stream</code>.</li>
+                  <li>Added per route p95 to the metrics API and the console.</li>
+                  <li>Added <code>axiom deploy --watch</code> to rebuild on file change.</li>
+                  <li>Log retention for Pro projects increased from 14 to 30 days.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="release">
+              <div class="release-meta">
+                <span class="release-version">v2.2.0</span>
+                <span class="release-date">2026-10-09</span>
+              </div>
+              <div class="release-body">
+                <h2>Zero config builds</h2>
+                <ul class="release-notes">
+                  <li>Zero config builds now cover JavaScript, Rust and C++ projects.</li>
+                  <li>Activated eight new points of presence in South America and Southeast Asia.</li>
+                  <li>JSON logs now include request duration in milliseconds.</li>
+                  <li>Removed the deprecated <code>axiom publish</code> command in favor of <code>axiom deploy</code>.</li>
+                </ul>
+              </div>
+            </article>
+
+            <article class="release">
+              <div class="release-meta">
+                <span class="release-version">v2.1.3</span>
+                <span class="release-date">2026-09-18</span>
+              </div>
+              <div class="release-body">
+                <h2>Memory and session fixes</h2>
+                <ul class="release-notes">
+                  <li>Patched a memory leak when a stream response was cancelled.</li>
+                  <li>Reduced CLI login token lifetime to 12 hours on shared machines.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+          <p class="changelog-foot">
+            <span>FULL HISTORY AND RSS ON</span>
+            <a href="https://github.com/Zaiim23/axiom-edge-landing">GITHUB</a>
+          </p>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Axiom Edge home">
+              <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+                <path d="M1 17V1h16" fill="none" stroke="#0070f3" stroke-width="1.5" />
+                <path d="M4.5 13.5 9 4.5l4.5 9" fill="none" stroke="#ededed" stroke-width="1.5" />
+              </svg>
+              <span>Axiom Edge</span>
+            </a>
+            <p>Sub-millisecond serverless execution at the edge of the network.</p>
+            <span class="footer-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              ALL SYSTEMS OPERATIONAL
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="docs.html">Documentation</a></li>
+              <li><a href="docs.html#api-reference">API reference</a></li>
+              <li><a href="docs.html#cli">CLI reference</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+              <li><a href="status.html">Status</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html#about">About</a></li>
+              <li><a href="about.html#customers">Customers</a></li>
+              <li><a href="about.html#careers">Careers</a></li>
+              <li><a href="about.html#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="legal.html#privacy">Privacy</a></li>
+              <li><a href="legal.html#terms">Terms</a></li>
+              <li><a href="legal.html#dpa">DPA</a></li>
+              <li><a href="legal.html#subprocessors">Subprocessors</a></li>
+              <li><a href="legal.html#acceptable-use">Acceptable use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-base">
+          <span>© 2026 Axiom Edge, Inc. All rights reserved.</span>
+          <span class="footer-meta">SOC 2 TYPE II / 99.99% SLA / 312 POPS</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

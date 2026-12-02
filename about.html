@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#000000" />
+    <title>About: Axiom Edge</title>
+    <meta
+      name="description"
+      content="Axiom Edge is a small team building a serverless runtime that lives in the network, not in a data center."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="stylesheet" href="public/styles.css" />
+    <script src="public/app.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="site-frame">
+      <header class="site-header">
+        <div class="header-row">
+          <a class="brand" href="index.html" aria-label="Axiom Edge home">
+            <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+              <path d="M1 17V1h16" fill="none" stroke="#0070f3" stroke-width="1.5" />
+              <path d="M4.5 13.5 9 4.5l4.5 9" fill="none" stroke="#ededed" stroke-width="1.5" />
+            </svg>
+            <span>Axiom Edge</span>
+          </a>
+
+          <nav class="nav-links" aria-label="Primary">
+            <a href="index.html#platform">Product</a>
+            <a href="docs.html">Docs</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="changelog.html">Changelog</a>
+          </nav>
+
+          <div class="header-actions">
+            <a
+              class="github-badge"
+              href="https://github.com/Zaiim23/axiom-edge-landing"
+              aria-label="Axiom Edge on GitHub, 12.4 thousand stars"
+            >
+              <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                <path
+                  d="M8 .9a7.1 7.1 0 0 0-2.25 13.84c.36.07.49-.15.49-.34v-1.34c-2 .43-2.42-.85-2.42-.85-.33-.83-.8-1.05-.8-1.05-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.1 1.7.78 2.11.6.07-.47.25-.78.46-.96-1.6-.18-3.28-.8-3.28-3.56 0-.79.28-1.43.74-1.94-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74a6.9 6.9 0 0 1 3.58 0c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.51.74 1.15.74 1.94 0 2.77-1.69 3.37-3.3 3.55.26.23.49.66.49 1.34v1.98c0 .19.13.42.5.34A7.1 7.1 0 0 0 8 .9z"
+                />
+              </svg>
+              <span class="github-count">12.4k</span>
+            </a>
+            <a class="login-link" href="login.html">Log in</a>
+            <a class="button button-primary" href="index.html#deploy">Deploy</a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
+              <span class="nav-toggle-lines" aria-hidden="true"></span>
+              <span class="visually-hidden" data-menu-label>Open menu</span>
+            </button>
+          </div>
+        </div>
+
+        <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
+          <div class="mobile-links">
+            <a href="index.html#platform">Product</a>
+            <a href="docs.html">Docs</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="changelog.html">Changelog</a>
+            <a href="login.html">Log in</a>
+          </div>
+          <a class="button button-primary mobile-deploy" href="index.html#deploy">Deploy to the edge</a>
+        </nav>
+      </header>
+
+      <main id="main" class="page-main">
+        <div class="page-head">
+          <p class="page-eyebrow">
+            <span class="eyebrow-tag">
+              <span class="status-dot" aria-hidden="true"></span>
+              ABOUT / COMPANY
+            </span>
+            <span class="eyebrow-note">// 312 POPS / 6 CONTINENTS</span>
+          </p>
+          <h1>Close to every user.</h1>
+          <p class="page-lede">
+            Axiom Edge is a small team building a serverless runtime that lives in the network, not
+            in a data center.
+          </p>
+        </div>
+
+        <div class="page-content">
+          <section class="detail-section" id="about">
+            <p class="detail-kicker">01 / COMPANY</p>
+            <h2>What we build</h2>
+            <p>
+              We started Axiom Edge in 2024 because every serverless platform we used added a middle
+              layer between code and the user: a region, a load balancer, a cold start. The edge
+              removed the distance but not the cold start, so we built a runtime that compiles to a 4
+              MB binary and boots in under a millisecond.
+            </p>
+            <p>
+              Axiom runs 312 anycast points of presence across six continents. Every deploy lands in
+              every region at once, and a request never crosses an ocean unless your code asks it to.
+              The runtime is boring on purpose: one file, one handler, one global hostname.
+            </p>
+
+            <dl class="detail-grid">
+              <div>
+                <dt>FOUNDED</dt>
+                <dd>2024</dd>
+              </div>
+              <div>
+                <dt>TEAM</dt>
+                <dd>18 PEOPLE</dd>
+              </div>
+              <div>
+                <dt>NETWORK</dt>
+                <dd>312 POPS</dd>
+              </div>
+              <div>
+                <dt>HEADQUARTERS</dt>
+                <dd>REMOTE / EU + US</dd>
+              </div>
+            </dl>
+          </section>
+
+          <section class="detail-section" id="customers">
+            <p class="detail-kicker">02 / CUSTOMERS</p>
+            <h2>Who runs on Axiom</h2>
+            <p>
+              Teams from logistics, health and fintech run production workloads on Axiom. A few of
+              them, with the regions they serve from:
+            </p>
+
+            <ul class="customer-list">
+              <li>
+                <span class="customer-name">Northwind</span>
+                <span class="customer-use">LOGISTICS</span>
+                <span class="customer-regions">IAD1 / SIN1</span>
+              </li>
+              <li>
+                <span class="customer-name">Sable Systems</span>
+                <span class="customer-use">ANALYTICS</span>
+                <span class="customer-regions">FRA1</span>
+              </li>
+              <li>
+                <span class="customer-name">Meridian Health</span>
+                <span class="customer-use">HEALTHCARE</span>
+                <span class="customer-regions">4 REGIONS</span>
+              </li>
+              <li>
+                <span class="customer-name">Kite</span>
+                <span class="customer-use">FINTECH</span>
+                <span class="customer-regions">SFO1 / GRU1</span>
+              </li>
+              <li>
+                <span class="customer-name">Orbit Labs</span>
+                <span class="customer-use">DEVELOPER TOOLS</span>
+                <span class="customer-regions">GLOBAL</span>
+              </li>
+              <li>
+                <span class="customer-name">Field Notes</span>
+                <span class="customer-use">PUBLISHING</span>
+                <span class="customer-regions">SYD1</span>
+              </li>
+            </ul>
+          </section>
+
+          <section class="detail-section" id="careers">
+            <p class="detail-kicker">03 / CAREERS</p>
+            <h2>Open roles</h2>
+            <p>
+              We hire slowly and pay at the top of the market. Every role is remote within UTC-2 to
+              UTC+3 unless noted.
+            </p>
+
+            <table class="docs-table">
+              <thead>
+                <tr>
+                  <th scope="col">Role</th>
+                  <th scope="col">Location</th>
+                  <th scope="col">Team</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Staff Systems Engineer</td>
+                  <td>Remote, UTC-2 to UTC+3</td>
+                  <td>Platform</td>
+                </tr>
+                <tr>
+                  <td>Runtime Engineer, Rust</td>
+                  <td>Copenhagen or remote</td>
+                  <td>Runtime</td>
+                </tr>
+                <tr>
+                  <td>Solutions Engineer</td>
+                  <td>New York</td>
+                  <td>Customer Engineering</td>
+                </tr>
+                <tr>
+                  <td>Technical Writer</td>
+                  <td>Remote</td>
+                  <td>Developer Experience</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="detail-section" id="contact">
+            <p class="detail-kicker">04 / CONTACT</p>
+            <h2>Talk to us</h2>
+            <p>For sales, security and support, write to the right inbox. We reply within one business day.</p>
+
+            <dl class="detail-grid detail-grid-links">
+              <div>
+                <dt>EMAIL</dt>
+                <dd><a href="mailto:hello@axiom.edge">hello@axiom.edge</a></dd>
+              </div>
+              <div>
+                <dt>SECURITY</dt>
+                <dd><a href="mailto:security@axiom.edge">security@axiom.edge</a></dd>
+              </div>
+              <div>
+                <dt>PRESS</dt>
+                <dd><a href="mailto:press@axiom.edge">press@axiom.edge</a></dd>
+              </div>
+              <div>
+                <dt>STATUS</dt>
+                <dd><a href="status.html">status.html</a></dd>
+              </div>
+            </dl>
+          </section>
+        </div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="index.html" aria-label="Axiom Edge home">
+              <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
+                <path d="M1 17V1h16" fill="none" stroke="#0070f3" stroke-width="1.5" />
+                <path d="M4.5 13.5 9 4.5l4.5 9" fill="none" stroke="#ededed" stroke-width="1.5" />
+              </svg>
+              <span>Axiom Edge</span>
+            </a>
+            <p>Sub-millisecond serverless execution at the edge of the network.</p>
+            <span class="footer-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              ALL SYSTEMS OPERATIONAL
+            </span>
+          </div>
+
+          <div class="footer-col">
+            <h4>Resources</h4>
+            <ul>
+              <li><a href="docs.html">Documentation</a></li>
+              <li><a href="docs.html#api-reference">API reference</a></li>
+              <li><a href="docs.html#cli">CLI reference</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+              <li><a href="status.html">Status</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="about.html#about">About</a></li>
+              <li><a href="about.html#customers">Customers</a></li>
+              <li><a href="about.html#careers">Careers</a></li>
+              <li><a href="about.html#contact">Contact</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Legal</h4>
+            <ul>
+              <li><a href="legal.html#privacy">Privacy</a></li>
+              <li><a href="legal.html#terms">Terms</a></li>
+              <li><a href="legal.html#dpa">DPA</a></li>
+              <li><a href="legal.html#subprocessors">Subprocessors</a></li>
+              <li><a href="legal.html#acceptable-use">Acceptable use</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-base">
+          <span>© 2026 Axiom Edge, Inc. All rights reserved.</span>
+          <span class="footer-meta">SOC 2 TYPE II / 99.99% SLA / 312 POPS</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

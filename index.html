@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
-    <title>Axiom Edge — Deploy globally. Execute instantly.</title>
+    <title>Axiom Edge: Deploy globally. Execute instantly.</title>
     <meta
       name="description"
       content="Axiom Edge provides sub-millisecond serverless execution at the network edge. One runtime, 312 points of presence, zero cold starts."
@@ -26,7 +26,7 @@
     <div class="site-frame">
       <header class="site-header">
         <div class="header-row">
-          <a class="brand" href="#top" aria-label="Axiom Edge home">
+          <a class="brand" href="index.html" aria-label="Axiom Edge home">
             <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
               <path d="M1 17V1h16" fill="none" stroke="#0070f3" stroke-width="1.5" />
               <path d="M4.5 13.5 9 4.5l4.5 9" fill="none" stroke="#ededed" stroke-width="1.5" />
@@ -35,14 +35,18 @@
           </a>
 
           <nav class="nav-links" aria-label="Primary">
-            <a href="#platform">Product</a>
-            <a href="#docs">Docs</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#changelog">Changelog</a>
+            <a href="index.html#platform">Product</a>
+            <a href="docs.html">Docs</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="changelog.html">Changelog</a>
           </nav>
 
           <div class="header-actions">
-            <a class="github-badge" href="#github" aria-label="Axiom Edge on GitHub, 12.4 thousand stars">
+            <a
+              class="github-badge"
+              href="https://github.com/Zaiim23/axiom-edge-landing"
+              aria-label="Axiom Edge on GitHub, 12.4 thousand stars"
+            >
               <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
                 <path
                   d="M8 .9a7.1 7.1 0 0 0-2.25 13.84c.36.07.49-.15.49-.34v-1.34c-2 .43-2.42-.85-2.42-.85-.33-.83-.8-1.05-.8-1.05-.66-.45.05-.44.05-.44.73.05 1.11.75 1.11.75.65 1.1 1.7.78 2.11.6.07-.47.25-.78.46-.96-1.6-.18-3.28-.8-3.28-3.56 0-.79.28-1.43.74-1.94-.07-.18-.32-.91.07-1.9 0 0 .6-.19 1.97.74a6.9 6.9 0 0 1 3.58 0c1.37-.93 1.97-.74 1.97-.74.39.99.14 1.72.07 1.9.46.51.74 1.15.74 1.94 0 2.77-1.69 3.37-3.3 3.55.26.23.49.66.49 1.34v1.98c0 .19.13.42.5.34A7.1 7.1 0 0 0 8 .9z"
@@ -50,29 +54,26 @@
               </svg>
               <span class="github-count">12.4k</span>
             </a>
-            <a class="login-link" href="#login">Log in</a>
-            <a class="button button-primary" href="#deploy">Deploy</a>
-            <button
-              class="nav-toggle"
-              type="button"
-              aria-label="Open menu"
-              aria-expanded="false"
-              aria-controls="mobile-nav"
-            >
+            <a class="login-link" href="login.html">Log in</a>
+            <button class="button button-primary" type="button" data-deploy-open>Deploy</button>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav">
               <span class="nav-toggle-lines" aria-hidden="true"></span>
+              <span class="visually-hidden" data-menu-label>Open menu</span>
             </button>
           </div>
         </div>
 
         <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" hidden>
           <div class="mobile-links">
-            <a href="#platform">Product</a>
-            <a href="#docs">Docs</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#changelog">Changelog</a>
-            <a href="#login">Log in</a>
+            <a href="index.html#platform">Product</a>
+            <a href="docs.html">Docs</a>
+            <a href="pricing.html">Pricing</a>
+            <a href="changelog.html">Changelog</a>
+            <a href="login.html">Log in</a>
           </div>
-          <a class="button button-primary mobile-deploy" href="#deploy">Deploy to the edge</a>
+          <button class="button button-primary mobile-deploy" type="button" data-deploy-open>
+            Deploy to the edge
+          </button>
         </nav>
       </header>
 
@@ -88,10 +89,7 @@
                 <span class="eyebrow-note">// GA / 312 POPS</span>
               </div>
 
-              <h1 id="hero-title">
-                <span>Deploy globally.</span>
-                <span>Execute instantly.</span>
-              </h1>
+              <h1 id="hero-title">Deploy globally.<br />Execute instantly.</h1>
 
               <p class="hero-lede">
                 Axiom Edge provides sub-millisecond serverless execution at the network edge.
@@ -113,11 +111,7 @@
               </dl>
             </div>
 
-            <div
-              class="terminal"
-              role="img"
-              aria-label="Terminal session: a curl request to the Axiom Edge ping endpoint returns status ok, 0.4ms latency, served from iad1 with no cold start."
-            >
+            <div class="terminal" aria-label="Example Axiom Edge terminal session">
               <div class="terminal-bar">
                 <span class="terminal-title">axiom-edge / production</span>
                 <span class="terminal-live">
@@ -134,7 +128,7 @@
                   <span>-H "Authorization: Bearer $AXIOM_KEY"</span>
                 </div>
                 <div class="term-spacer" aria-hidden="true"></div>
-                <pre class="term-json"><span class="json-brace">{</span>
+                <pre class="term-json" aria-label="JSON response with latency metrics"><span class="json-brace">{</span>
   <span class="json-key">"status"</span><span class="json-punct">:</span> <span class="json-string">"ok"</span><span class="json-punct">,</span>
   <span class="json-key">"latency"</span><span class="json-punct">:</span> <span class="json-accent">"0.4ms"</span><span class="json-punct">,</span>
   <span class="json-key">"region"</span><span class="json-punct">:</span> <span class="json-string">"iad1"</span><span class="json-punct">,</span>
@@ -243,7 +237,7 @@
                 <li><span class="loc">FRA1</span><span class="city">Frankfurt</span><span class="ping">8ms</span></li>
                 <li><span class="loc">SIN1</span><span class="city">Singapore</span><span class="ping">31ms</span></li>
                 <li><span class="loc">SYD1</span><span class="city">Sydney</span><span class="ping">22ms</span></li>
-                <li><span class="loc">GRU1</span><span class="city">São Paulo</span><span class="ping">18ms</span></li>
+                <li><span class="loc">GRU1</span><span class="city">SÃ£o Paulo</span><span class="ping">18ms</span></li>
               </ul>
 
               <div class="card-foot">
@@ -271,7 +265,6 @@
                       role="tab"
                       aria-selected="true"
                       aria-controls="panel-js"
-                      data-filename="edge.config.ts"
                       tabindex="0"
                     >
                       JavaScript
@@ -283,7 +276,6 @@
                       role="tab"
                       aria-selected="false"
                       aria-controls="panel-rust"
-                      data-filename="edge.rs"
                       tabindex="-1"
                     >
                       Rust
@@ -295,7 +287,6 @@
                       role="tab"
                       aria-selected="false"
                       aria-controls="panel-cpp"
-                      data-filename="edge.cpp"
                       tabindex="-1"
                     >
                       C++
@@ -305,13 +296,7 @@
                 </div>
 
                 <div class="code-window">
-                  <div
-                    class="code-panel"
-                    id="panel-js"
-                    role="tabpanel"
-                    aria-labelledby="tab-js"
-                    tabindex="0"
-                  >
+                  <div class="code-panel" id="panel-js" role="tabpanel" aria-labelledby="tab-js">
                     <code>
                       <span class="code-line"><span class="tok-keyword">import</span> { <span class="tok-fn">defineEdge</span> } <span class="tok-keyword">from</span> <span class="tok-string">"@axiom/sdk"</span>;</span>
                       <span class="code-line">&nbsp;</span>
@@ -328,14 +313,7 @@
                     </code>
                   </div>
 
-                  <div
-                    class="code-panel"
-                    id="panel-rust"
-                    role="tabpanel"
-                    aria-labelledby="tab-rust"
-                    tabindex="0"
-                    hidden
-                  >
+                  <div class="code-panel" id="panel-rust" role="tabpanel" aria-labelledby="tab-rust" hidden>
                     <code>
                       <span class="code-line"><span class="tok-keyword">use</span> axiom_edge::prelude::*;</span>
                       <span class="code-line">&nbsp;</span>
@@ -349,14 +327,7 @@
                     </code>
                   </div>
 
-                  <div
-                    class="code-panel"
-                    id="panel-cpp"
-                    role="tabpanel"
-                    aria-labelledby="tab-cpp"
-                    tabindex="0"
-                    hidden
-                  >
+                  <div class="code-panel" id="panel-cpp" role="tabpanel" aria-labelledby="tab-cpp" hidden>
                     <code>
                       <span class="code-line"><span class="tok-keyword">#include</span> <span class="tok-string">&lt;axiom/edge.hpp&gt;</span></span>
                       <span class="code-line">&nbsp;</span>
@@ -404,9 +375,6 @@
               </div>
 
               <table class="obs-table">
-                <caption class="visually-hidden">
-                  Request volume, error rate and p95 latency by route over the last 24 hours.
-                </caption>
                 <thead>
                   <tr>
                     <th scope="col">Route</th>
@@ -418,28 +386,28 @@
                 </thead>
                 <tbody>
                   <tr>
-                    <th scope="row">/v2/ping</th>
+                    <td>/v2/ping</td>
                     <td>1.84M</td>
                     <td class="obs-zero">0</td>
                     <td>0.4ms</td>
                     <td>0.000%</td>
                   </tr>
                   <tr>
-                    <th scope="row">/v2/execute</th>
+                    <td>/v2/execute</td>
                     <td>921k</td>
                     <td>3</td>
                     <td>3.1ms</td>
                     <td class="obs-error">0.002%</td>
                   </tr>
                   <tr>
-                    <th scope="row">/v2/stream</th>
+                    <td>/v2/stream</td>
                     <td>488k</td>
                     <td class="obs-zero">0</td>
                     <td>6.8ms</td>
                     <td>0.001%</td>
                   </tr>
                   <tr>
-                    <th scope="row">/v2/events</th>
+                    <td>/v2/events</td>
                     <td>212k</td>
                     <td class="obs-zero">0</td>
                     <td>1.2ms</td>
@@ -475,7 +443,7 @@
       <footer class="site-footer">
         <div class="footer-top">
           <div class="footer-brand">
-            <a class="brand" href="#top" aria-label="Axiom Edge home">
+            <a class="brand" href="index.html" aria-label="Axiom Edge home">
               <svg class="brand-mark" viewBox="0 0 18 18" width="18" height="18" aria-hidden="true">
                 <path d="M1 17V1h16" fill="none" stroke="#0070f3" stroke-width="1.5" />
                 <path d="M4.5 13.5 9 4.5l4.5 9" fill="none" stroke="#ededed" stroke-width="1.5" />
@@ -492,42 +460,80 @@
           <div class="footer-col">
             <h4>Resources</h4>
             <ul>
-              <li><a href="#docs">Documentation</a></li>
-              <li><a href="#api">API reference</a></li>
-              <li><a href="#cli">CLI reference</a></li>
-              <li><a href="#changelog">Changelog</a></li>
-              <li><a href="#status">Status</a></li>
+              <li><a href="docs.html">Documentation</a></li>
+              <li><a href="docs.html#api-reference">API reference</a></li>
+              <li><a href="docs.html#cli">CLI reference</a></li>
+              <li><a href="changelog.html">Changelog</a></li>
+              <li><a href="status.html">Status</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <h4>Company</h4>
             <ul>
-              <li><a href="#about">About</a></li>
-              <li><a href="#customers">Customers</a></li>
-              <li><a href="#careers">Careers</a></li>
-              <li><a href="#blog">Blog</a></li>
-              <li><a href="#contact">Contact</a></li>
+              <li><a href="about.html#about">About</a></li>
+              <li><a href="about.html#customers">Customers</a></li>
+              <li><a href="about.html#careers">Careers</a></li>
+              <li><a href="about.html#contact">Contact</a></li>
             </ul>
           </div>
 
           <div class="footer-col">
             <h4>Legal</h4>
             <ul>
-              <li><a href="#privacy">Privacy</a></li>
-              <li><a href="#terms">Terms</a></li>
-              <li><a href="#dpa">DPA</a></li>
-              <li><a href="#subprocessors">Subprocessors</a></li>
-              <li><a href="#acceptable-use">Acceptable use</a></li>
+              <li><a href="legal.html#privacy">Privacy</a></li>
+              <li><a href="legal.html#terms">Terms</a></li>
+              <li><a href="legal.html#dpa">DPA</a></li>
+              <li><a href="legal.html#subprocessors">Subprocessors</a></li>
+              <li><a href="legal.html#acceptable-use">Acceptable use</a></li>
             </ul>
           </div>
         </div>
 
         <div class="footer-base">
-          <span>© 2026 Axiom Edge, Inc. All rights reserved.</span>
+          <span>Â© 2026 Axiom Edge, Inc. All rights reserved.</span>
           <span class="footer-meta">SOC 2 TYPE II / 99.99% SLA / 312 POPS</span>
         </div>
       </footer>
     </div>
+
+    <dialog class="deploy-modal" id="deploy" data-deploy-dialog aria-labelledby="deploy-title">
+      <div class="modal-head">
+        <div>
+          <span class="modal-label">DEPLOY_TO_EDGE</span>
+          <h2 id="deploy-title">Ship to production</h2>
+        </div>
+        <button class="modal-close" type="button" data-deploy-close>Close</button>
+      </div>
+      <div
+        class="modal-terminal"
+        role="img"
+        aria-label="Terminal session installing the Axiom CLI and deploying a project to production"
+      >
+        <div class="terminal-bar">
+          <span class="terminal-title">axiom-edge / production</span>
+          <span class="terminal-live">
+            <span class="status-dot" aria-hidden="true"></span>
+            LIVE
+          </span>
+        </div>
+        <div class="terminal-body">
+          <div class="term-line"><span class="term-prompt">$</span>npm i -g axiom-cli</div>
+          <div class="term-line"><span class="term-prompt">$</span>axiom login</div>
+          <div class="term-line"><span class="term-prompt">$</span>axiom deploy</div>
+          <div class="term-spacer" aria-hidden="true"></div>
+          <div class="term-line term-output">linked project axiom-edge</div>
+          <div class="term-line term-output">built 4 regions in 4.2s</div>
+          <div class="term-line">
+            <span class="term-ok">https://axiom-edge.axiom.app</span>
+            <span class="term-output"> / 312 PoPs</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <span>REGION AUTO / BUILD 4.2s</span>
+        <span>ESC OR CLOSE TO DISMISS</span>
+      </div>
+    </dialog>
   </body>
 </html>

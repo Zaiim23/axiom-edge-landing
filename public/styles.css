@@ -110,6 +110,10 @@ svg {
   transform: translateY(0);
 }
 
+:where(main, section, footer)[id] {
+  scroll-margin-top: 78px;
+}
+
 .site-frame {
   max-width: 1280px;
   min-height: 100vh;

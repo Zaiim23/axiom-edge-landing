@@ -1,4 +1,6 @@
 :root {
+  color-scheme: dark;
+
   --bg: #000000;
   --panel: #050505;
   --text: #ededed;
@@ -6,6 +8,7 @@
   --faint: #7d7d7d;
   --border: #333333;
   --border-soft: #232323;
+  --border-hover: #4a4a4a;
   --accent: #0070f3;
   --accent-soft: #4da3ff;
   --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -31,6 +34,7 @@ body {
   font-size: 15px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   -webkit-tap-highlight-color: transparent;
 }
@@ -193,7 +197,7 @@ svg {
 }
 
 .github-badge:hover {
-  border-color: #4a4a4a;
+  border-color: var(--border-hover);
   color: var(--text);
 }
 
@@ -234,7 +238,7 @@ svg {
 }
 
 .button:hover {
-  border-color: #4a4a4a;
+  border-color: var(--border-hover);
   background: #0c0c0c;
 }
 
@@ -420,6 +424,7 @@ svg {
   font-size: 16px;
   line-height: 1.65;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 .hero-stats {
@@ -678,6 +683,7 @@ svg {
   font-size: 12.5px;
   line-height: 1.55;
   color: var(--muted);
+  text-wrap: pretty;
 }
 
 .map {

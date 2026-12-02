@@ -1,32 +1,24 @@
-# SaaS landing page
+# Axiom Edge
 
-A dark, animated marketing page for a software product: hero with a live
-product mock, logo cloud, feature bento, how it works, a tabbed showcase,
-metrics, testimonials, pricing with a billing toggle, FAQ, email capture and
-footer. Every section is its own component and all copy lives in one file.
+Marketing site for Axiom Edge, a fictional edge-computing platform. Static
+HTML, CSS and vanilla JavaScript with no build step, no package manager and no
+dependencies.
 
 ## Run it
 
+Open `index.html` straight from the filesystem, or serve the folder:
+
 ```sh
-bun install
-bun run dev        # http://localhost:5173 (Vite + the Worker in workerd)
-bun run build      # dist/client (assets) + dist/saas_landing/index.js (Worker)
+python -m http.server 8080
 ```
 
-## Edit it
+## Structure
 
-- `src/content.ts` holds every string, price and link. Start there.
-- `src/sections/*` are the page sections. `src/App.tsx` stacks them; delete or
-  reorder lines there to remove or move a section.
-- `src/styles.css` holds the design tokens (colours, radii, fonts, keyframes).
-  Everything rounded is a squircle via `corner-shape`; true circles use `.round`.
-  Bordered surfaces use the `depth` utility instead of a border: an inset edge
-  plus a top highlight, the same treatment as the Freebuff desktop app. The
-  element must be positioned; recolour the edge with `--depth-edge`.
-- `src/worker/index.ts` is the Cloudflare Worker. `/api/subscribe` receives the
-  email form; connect it to your provider or a D1 table.
+- `index.html` - the whole page: header, hero, platform cards and footer
+- `public/styles.css` - design tokens, layout and responsive rules
+- `public/app.js` - code tab switcher and mobile navigation
+- `public/favicon.svg` - the favicon
 
-## Deploy with Freebuff Sites
-
-`deploy.json` already points at the build output. After `bun run build`, deploy
-it with the `sites_deploy` tool (or the Sites API) from this directory.
+Inter and JetBrains Mono are loaded from Google Fonts. If that request fails the
+page falls back to the system UI and monospace stacks, so rendering and behaviour
+never depend on the network.

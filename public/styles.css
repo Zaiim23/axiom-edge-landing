@@ -273,6 +273,10 @@ svg {
   cursor: pointer;
 }
 
+.nav-toggle:hover {
+  border-color: var(--border-hover);
+}
+
 .nav-toggle-lines {
   position: relative;
   display: block;
@@ -813,8 +817,12 @@ svg {
 }
 
 .code-tab:hover {
-  background: #0a0a0a;
+  background: #0d0d0d;
   color: var(--text);
+}
+
+.code-tab:focus-visible {
+  outline-offset: -3px;
 }
 
 .code-tab[aria-selected="true"] {
@@ -867,6 +875,10 @@ svg {
   color: var(--muted);
   counter-reset: code-line;
   tab-size: 2;
+}
+
+.code-panel:focus-visible {
+  outline-offset: -1px;
 }
 
 .code-panel code {

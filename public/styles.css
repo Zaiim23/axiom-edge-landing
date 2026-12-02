@@ -70,6 +70,10 @@ svg {
   display: block;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 ::selection {
   background: var(--accent);
   color: #ffffff;
@@ -324,10 +328,6 @@ svg {
   padding: 4px 20px 18px;
   border-top: 1px solid var(--border);
   background: var(--bg);
-}
-
-.mobile-nav[hidden] {
-  display: none;
 }
 
 .mobile-links a {
@@ -857,11 +857,6 @@ svg {
 .code-window {
   min-height: 248px;
   overflow-x: auto;
-  overflow-y: hidden;
-}
-
-.code-panel[hidden] {
-  display: none !important;
 }
 
 .code-panel {

@@ -532,7 +532,7 @@ svg {
   min-height: 292px;
   padding: 22px 22px 18px;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: clamp(10.5px, 2.6vw, 12px);
   line-height: 1.8;
   background: #030303;
 }
@@ -1234,7 +1234,6 @@ svg {
   .terminal-body {
     min-height: 0;
     padding: 16px 14px 14px;
-    font-size: 10.5px;
   }
 
   .term-result {

@@ -1,6 +1,6 @@
 # Axiom Edge
 
-**[View Live Demo](https://zaiim23.github.io/axiom-edge-landing/)**
+**[Live Demo](https://zaiim23.github.io/axiom-edge-landing/)**
 
 A dependency-free marketing site for a fictional edge computing runtime. Eight static pages
 share one design system: a black canvas, 1px borders, Inter for prose and JetBrains Mono for
